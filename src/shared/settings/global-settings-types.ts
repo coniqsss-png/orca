@@ -75,6 +75,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   leftSidebarTintOpacity?: number
   appIcon: AppIconId
   appFontFamily: string
+  /** One-shot guard: the previous Geist default moves to Anthropic Sans once; later choices stick. */
+  appFontFamilyDefaultedToAnthropicSans?: boolean
   editorAutoSave: boolean
   editorAutoSaveDelayMs: number
   editorMinimapEnabled: boolean

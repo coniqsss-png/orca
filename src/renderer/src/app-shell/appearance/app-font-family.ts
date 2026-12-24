@@ -3,6 +3,11 @@ import { fontFamilyListBuilder } from '../../../../shared/styles/font-family-lis
 
 const APP_FONT_FALLBACKS = [
   DEFAULT_APP_FONT_FAMILY,
+  'anthropic-sans',
+  'Anthropic Sans Text',
+  'Anthropic Sans Web',
+  'Anthropic Sans Web Text',
+  'Geist',
   '-apple-system',
   'BlinkMacSystemFont',
   'Segoe UI',

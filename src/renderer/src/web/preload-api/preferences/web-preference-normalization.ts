@@ -30,6 +30,7 @@ import { normalizeTerminalCursorStyleDefault } from '../../../../../shared/termi
 import { normalizeDisabledTuiAgents } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { normalizeUiLanguage } from '../../../../../shared/i18n/ui-language'
 import { migratePortugueseUiLanguageOnLoad } from '../../../../../shared/i18n/portuguese-ui-language-migration'
+import { migrateAppFontFamilyDefault } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { normalizeNewTabMenuLayout } from '../../../../../shared/new-tab-menu/new-tab-menu-layout'
 
 /** A browser-saved settings blob with each load-time migration applied. */
@@ -47,6 +48,7 @@ export function migrateStoredWebSettings(
     terminalCustomThemes: normalizeTerminalCustomThemes(stored.terminalCustomThemes),
     ...splitLegacyTerminalColorOverrides(stored),
     ...migratePortugueseUiLanguageOnLoad(stored),
+    ...migrateAppFontFamilyDefault(stored),
     ...(hasLegacyMatchTerminalSidebar(stored) ? syncLegacyMatchTerminalSidebar(stored, true) : {})
   }
 }

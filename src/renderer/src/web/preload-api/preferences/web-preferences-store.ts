@@ -60,7 +60,8 @@ export function getStoredSettings(): GlobalSettings {
       stored.worktreeCardStyleInSettings !== migratedStored.worktreeCardStyleInSettings ||
       stored.nativeChatComposerDetails !== migratedStored.nativeChatComposerDetails ||
       prefNorm.needsChatUiChoiceCarry(stored) ||
-      stored.uiLanguagePortugueseMigrationApplied !== true)
+      stored.uiLanguagePortugueseMigrationApplied !== true ||
+      stored.appFontFamilyDefaultedToAnthropicSans !== true)
   ) {
     try {
       writeJson(SETTINGS_STORAGE_KEY, prefNorm.retainOriginalWebChatSetting(migratedStored, stored))

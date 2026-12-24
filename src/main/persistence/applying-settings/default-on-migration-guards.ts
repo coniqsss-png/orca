@@ -6,6 +6,7 @@ const DEFAULT_ON_MIGRATION_GUARDS = [
   ['autoRenameBranchFromWork', 'autoRenameBranchFromWorkDefaultedOn'],
   ['pluginSystemEnabled', 'pluginSystemDefaultedOn'],
   ['nestedWorkerMaxDepth', 'nestedWorkerMaxDepthDefaultedToFour'],
+  ['appFontFamily', 'appFontFamilyDefaultedToAnthropicSans'],
   ['experimentalWslHosts', 'experimentalWslHostsDefaultedOn'],
   ['nativeChatAutoContinueAfterUsageLimit', 'nativeChatAutoContinueAfterUsageLimitDefaultedOn']
 ] as const satisfies readonly (readonly [keyof GlobalSettings, keyof GlobalSettings])[]

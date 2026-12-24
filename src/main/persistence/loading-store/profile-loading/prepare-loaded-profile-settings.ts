@@ -92,21 +92,17 @@ export function prepareLoadedProfileSettings(
     parsed.settings
   )
   const migratedPluginSystemEnabled = normalizePluginSystemEnabledDefaultOn(parsed.settings)
-  if (parsed.settings?.pluginSystemDefaultedOn !== true) {
-    markNeedsSave()
-  }
-  // normalizeLoadedGlobalSettings applies the WSL hosts default-on rollout; persist its guard.
-  if (parsed.settings?.experimentalWslHostsDefaultedOn !== true) {
-    markNeedsSave()
-  }
-  // normalizeLoadedGlobalSettings applies the usage-limit continue flip; this saves its stamp.
-  if (parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true) {
+  // Persist one-shot default guards so later explicit choices survive the next load.
+  if (
+    parsed.settings?.pluginSystemDefaultedOn !== true ||
+    parsed.settings?.experimentalWslHostsDefaultedOn !== true ||
+    parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true ||
+    parsed.settings?.nestedWorkerMaxDepthDefaultedToFour !== true ||
+    parsed.settings?.appFontFamilyDefaultedToAnthropicSans !== true
+  ) {
     markNeedsSave()
   }
   const migratedNestedWorkerMaxDepth = migrateNestedWorkerMaxDepthDefault(parsed.settings)
-  if (parsed.settings?.nestedWorkerMaxDepthDefaultedToFour !== true) {
-    markNeedsSave()
-  }
   const migratedTerminalCursorStyle = normalizeTerminalCursorStyleDefault(parsed.settings)
   if (
     parsed.settings?.terminalCursorStyle !== migratedTerminalCursorStyle.terminalCursorStyle ||

@@ -899,7 +899,6 @@
         "fontFamily": "Police",
         "fontFamilyDescription": "Police des messages, de l’activité et de la zone de saisie.",
         "inheritFont": "Identique à la police de l’interface",
-        "systemFont": "Police système",
         "fontPreviewLabel": "Aperçu de la police du chat",
         "fontPreview": "Le vif renard brun saute par-dessus le chien paresseux.",
         "fontPreviewLineSpacing": "Les réponses longues reviennent à la ligne selon la hauteur choisie.",
