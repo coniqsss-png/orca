@@ -49,7 +49,7 @@ Tokens pair a **surface** with a **foreground** that meets contrast on it; alway
 
 ## Typography
 
-- Sans is `Geist`, never `Inter` or system sans. Mono is `var(--font-mono)` for paths, code, terminal-adjacent UI, and anything literal.
+- Sans is `Anthropic Sans`, with `Geist` kept as the bundled Latin fallback. Anthropic Sans covers Latin letters, digits and ASCII punctuation; it has no Chinese glyphs, so CJK falls through to the platform UI font. Mono is `var(--font-mono)` for paths, code, terminal-adjacent UI, and anything literal.
 - Body letter-spacing is set globally on `body`; don't override per component.
 - Use Tailwind's scale. Common: 14px body/default buttons, 13px sidebar items and dense rows, 12px sub-text and paths, 11px uppercase meta/captions.
 - Use `text-2xs` (11px) and `text-3xs` (10px), not `text-[11px]` / `text-[10px]`.
@@ -58,8 +58,8 @@ Tokens pair a **surface** with a **foreground** that meets contrast on it; alway
 
 ## Radius and elevation
 
-- Radii derive from `--radius` in `main.css`. Buttons and inputs use `rounded-md`, `Card` uses `rounded-xl`, badges use `rounded-full`. Match the existing primitive's radius; don't introduce a new one.
-- Three elevation levels, no fourth: (1) `border` hairline, the default for almost everything; (2) `shadow-xs` + single-token border for outline buttons and embedded cards; (3) `shadow-floating`, reserved for popovers and popups that escape the editor surface; toasts and bottom-right notification cards use its notice form (`--notice-surface`, `--notice-border`, `shadow-notice`) so they read over chat, editor and terminal. Needing more than floating usually means you want the focus `ring`.
+- Radii derive from `--radius` in `main.css`. Buttons and inputs use `rounded-md`, `Card` uses `rounded-xl`, badges use `rounded-full`. Match the existing primitive's radius; don't introduce a new one. The chat composer and the cards that stand in for it use `rounded-2xl`.
+- Three elevation levels, no fourth: (1) `border` hairline, the default for almost everything; (2) `shadow-xs` + single-token border for outline buttons and embedded cards; (3) `shadow-floating`, reserved for popovers and popups that escape the editor surface; toasts and bottom-right notification cards use its notice form (`--notice-surface`, `--notice-border`, `shadow-notice`) so they read over chat, editor and terminal. The chat composer uses `--chat-composer-shadow`, a quiet lift mixed from the chat foreground. Needing more than floating usually means you want the focus `ring`.
 
 ## Components
 

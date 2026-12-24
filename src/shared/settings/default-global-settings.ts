@@ -64,6 +64,7 @@ export function buildDefaultSettings(args: {
     uiLanguagePortugueseMigrationApplied: true,
     appIcon: DEFAULT_APP_ICON_ID,
     appFontFamily: args.appFontFamily,
+    appFontFamilyDefaultedToAnthropicSans: true,
     editorAutoSave: false,
     editorFormatOnSave: false,
     editorInsertFinalNewline: false,

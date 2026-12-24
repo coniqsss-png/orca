@@ -1335,7 +1335,6 @@
         "fontKeywordTypeface": "Schriftart",
         "fontKeywordTypography": "Typografie",
         "inheritFont": "Wie Oberflächenschrift",
-        "systemFont": "Systemschrift",
         "fontPreviewLabel": "Vorschau der Chat-Schrift",
         "fontPreview": "Der schnelle braune Fuchs springt über den faulen Hund.",
         "fontPreviewLineSpacing": "Längere Antworten werden mit der gewählten Zeilenhöhe umgebrochen.",

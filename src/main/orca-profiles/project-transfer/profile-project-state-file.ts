@@ -127,6 +127,7 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
   const {
     uiLanguagePortugueseMigrationApplied: _migrationApplied,
     nestedWorkerMaxDepthDefaultedToFour: _depthMigrated,
+    appFontFamilyDefaultedToAnthropicSans: _fontMigrated,
     nativeChatAutoContinueAfterUsageLimitDefaultedOn: _autoContinueMigrated,
     artifactSharingEnabled: _artifactSharingEnabled,
     // The loader derives floatingTerminalEnabled from these two and the cohort, so a missing value

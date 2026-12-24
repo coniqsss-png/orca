@@ -29,7 +29,7 @@ export function NativeChatDockJoinedCardFrame({
     <div
       data-native-chat-joined-card=""
       className={cn(
-        '@container rounded-t-xl border border-b-0 border-chat-composer-border bg-muted text-xs',
+        '@container rounded-t-2xl border border-b-0 border-chat-composer-border bg-muted text-xs',
         className
       )}
       {...rest}

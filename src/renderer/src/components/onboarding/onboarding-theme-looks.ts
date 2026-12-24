@@ -82,22 +82,22 @@ const TERMINAL_LOOKS: Record<ThemeLookBase, readonly string[]> = {
 // Why literal colors: previews show main.css's built-in tokens while the other mode is painted.
 const BUILT_IN_CHROME: Record<ThemeLookBase, Omit<ThemeLookPalette, 'terminal'>> = {
   dark: {
-    background: '#0a0a0a',
-    sidebar: '#171717',
-    foreground: '#f0f0f0',
-    mutedForeground: '#acacac',
-    border: 'rgb(255 255 255 / 0.07)',
-    accent: '#2a2a2a',
-    primary: '#e5e5e5'
+    background: '#111111',
+    sidebar: '#181818',
+    foreground: '#f5f5f5',
+    mutedForeground: '#a3a3a3',
+    border: 'rgb(255 255 255 / 0.08)',
+    accent: '#242424',
+    primary: '#f5f5f5'
   },
   light: {
     background: '#ffffff',
-    sidebar: '#fafafa',
-    foreground: '#0a0a0a',
-    mutedForeground: '#696969',
-    border: '#e5e5e5',
-    accent: '#f0f0f0',
-    primary: '#171717'
+    sidebar: '#f3f4f6',
+    foreground: '#1a1c1f',
+    mutedForeground: '#6b6f76',
+    border: '#e6e8ec',
+    accent: '#e8eaed',
+    primary: '#1a1c1f'
   }
 }
 
