@@ -156,6 +156,9 @@ export async function fetchPluginKillList(
   fetcher: typeof fetch = fetch,
   url = PLUGIN_KILL_LIST_URL
 ): Promise<PluginKillList> {
+  if (url === PLUGIN_KILL_LIST_URL) {
+    return emptyKillList()
+  }
   const json = await fetchBoundedJson(fetcher, url, {
     label: 'plugin kill-list',
     maxBytes: PLUGIN_KILL_LIST_DOWNLOAD_LIMIT,

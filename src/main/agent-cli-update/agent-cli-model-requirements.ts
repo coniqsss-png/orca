@@ -2,7 +2,6 @@
 
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import { getMainHttpClient } from '../network/http-client'
 import { compareAppVersions } from '../../shared/app-lifecycle/identity/app-version'
 import type {
   AgentCliModelRequirement,
@@ -11,10 +10,6 @@ import type {
 import bundled from './agent-cli-model-requirements.json'
 import { createAgentCliCachedLookup } from './agent-cli-cached-lookup'
 
-// Every released app reads this path, so the file must stay where it is.
-const LIST_URL =
-  'https://raw.githubusercontent.com/stablyai/orca/main/src/main/agent-cli-update/agent-cli-model-requirements.json'
-const LIST_TIMEOUT_MS = 10_000
 const ON_DEMAND_TTL_MS = 5 * 60_000
 
 // Agents an older app doesn't know are kept here and skipped on lookup, so the file can grow.
@@ -36,14 +31,7 @@ const BUNDLED_LIST = listSchema.parse(bundled)
 let lastInvalidatedSignature = JSON.stringify(BUNDLED_LIST)
 
 async function fetchList(): Promise<AgentCliModelRequirementList> {
-  const response = await getMainHttpClient().fetch(LIST_URL, {
-    signal: AbortSignal.timeout(LIST_TIMEOUT_MS)
-  })
-  if (!response.ok) {
-    await response.body?.cancel().catch(() => undefined)
-    throw new Error(`model list lookup failed (${response.status})`)
-  }
-  return listSchema.parse(await response.json())
+  return BUNDLED_LIST
 }
 
 const readPublishedList = createAgentCliCachedLookup('model list', fetchList)

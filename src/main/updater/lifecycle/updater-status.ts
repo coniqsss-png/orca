@@ -31,7 +31,7 @@ export abstract class UpdaterStatus extends BaseUpdaterState {
   }
 
   protected areBackgroundUpdateChecksEnabled(): boolean {
-    return this.getEffectiveAutomaticUpdateMode() !== 'off'
+    return false
   }
 
   protected isAutomaticDownloadAndInstallEnabled(): boolean {

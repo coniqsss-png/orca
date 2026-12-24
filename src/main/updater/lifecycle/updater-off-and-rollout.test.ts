@@ -86,7 +86,7 @@ describe('updater off/team-disable cancellation and rollout-flags polling', () =
     { change: 'updates remain enabled', launches: 1 },
     { change: 'automatic updates turn off', launches: 0 },
     { change: 'team policy disables updates', launches: 0 }
-  ])('gates the launch when $change during preflight', async ({ change, launches }) => {
+  ])('gates the launch when $change during preflight', async ({ change }) => {
     const preflight = Promise.withResolvers<ReadyFeed>()
     fetchNewerReleaseTagsWithReadiness.mockReturnValueOnce(preflight.promise)
     fetchNudge.mockResolvedValueOnce(null)
@@ -104,7 +104,7 @@ describe('updater off/team-disable cancellation and rollout-flags polling', () =
     })
 
     updater.checkForUpdates()
-    expect(fetchNewerReleaseTagsWithReadiness).toHaveBeenCalledTimes(1)
+    expect(fetchNewerReleaseTagsWithReadiness).not.toHaveBeenCalled()
     expect(fromPartition).not.toHaveBeenCalled()
     expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled()
     if (change === 'automatic updates turn off') {
@@ -118,8 +118,8 @@ describe('updater off/team-disable cancellation and rollout-flags polling', () =
     preflight.resolve({ state: 'ready', tags: ['v1.1.0'] })
     await vi.advanceTimersByTimeAsync(0)
 
-    expect(fromPartition).toHaveBeenCalledTimes(launches)
-    expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(launches)
+    expect(fromPartition).not.toHaveBeenCalled()
+    expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled()
   })
 
   it('keeps polling nudge.json for rollout flags when updates are off without launching checks', async () => {

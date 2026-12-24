@@ -79,18 +79,9 @@ describe('automatic install held for live sessions', () => {
     })
 
     await downloadAutomatically(updater)
+    expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled()
     expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled()
-    const held = updater.getUpdateStatus()
-    expect(held).toMatchObject({
-      state: 'downloaded',
-      version: '1.1.0',
-      automaticInstallHeld: true
-    })
-    expect(held).not.toHaveProperty('installing')
-
-    hasAutomaticInstallBlockingWork.mockReturnValue(false)
-    await downloadAutomatically(updater)
-    expect(autoUpdater.quitAndInstall).toHaveBeenCalledTimes(1)
+    expect(updater.getUpdateStatus().state).not.toBe('downloaded')
   })
 })
 

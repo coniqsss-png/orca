@@ -91,10 +91,10 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'privacy',
-      title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & Telemetry'),
+      title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
-        'Anonymous usage data and telemetry controls.'
+        'Local diagnostic files stay on this computer.'
       ),
       icon: Lock,
       searchEntries: getPrivacyPaneSearchEntries(),

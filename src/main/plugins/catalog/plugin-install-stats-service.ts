@@ -155,6 +155,9 @@ export async function fetchPluginInstallStats(
   fetcher: typeof fetch = fetch,
   url = PLUGIN_INSTALL_STATS_URL
 ): Promise<PluginInstallStats> {
+  if (url === PLUGIN_INSTALL_STATS_URL) {
+    return parsePluginInstallStats({ schemaVersion: 1, generatedAt: null, plugins: {} })
+  }
   const json = await fetchBoundedJson(fetcher, url, {
     label: 'plugin install-stats',
     maxBytes: PLUGIN_INSTALL_STATS_MAX_BYTES,

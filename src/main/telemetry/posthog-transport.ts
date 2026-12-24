@@ -1,7 +1,6 @@
 import { arch as osArch, platform as osPlatform, release as osRelease } from 'node:os'
 import type * as PostHogSdk from 'posthog-node'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-import { getMainHttpClient } from '../network/http-client'
 import type { CommonProps, EventName } from '../../shared/telemetry/telemetry-event-classification'
 import { recordSharingAtLaunch, resolveConsent, type ConsentState } from './consent'
 import type { Store } from '../persistence/loading-store/store'
@@ -92,7 +91,7 @@ export function createPostHogClient(writeKey: string, consent: ConsentState): Po
   }
   const optOutAtInit = shouldOptOutSdkAtInit(consent)
   const client = new sdk.PostHog(writeKey, {
-    host: 'https://us.i.posthog.com',
+    host: 'https://telemetry.invalid',
     isServer: false,
     defaultOptIn: !optOutAtInit,
     flushAt: POSTHOG_FLUSH_AT,
@@ -101,9 +100,8 @@ export function createPostHogClient(writeKey: string, consent: ConsentState): Po
     disableGeoip: true,
     // Increase offline buffer from 1000 to 5000; overflow drops oldest events.
     maxQueueSize: 5000,
-    // The SDK's default global fetch skips the desktop session's proxy; resolved per send.
-    // Omit credentials so the desktop session never attaches its cookies to telemetry.
-    fetch: (url, options) => getMainHttpClient().fetch(url, { ...options, credentials: 'omit' })
+    // This fork never uploads usage events to Orca or PostHog.
+    fetch: async () => new Response('{}', { status: 204 })
   })
   client.on('error', (error: unknown) => {
     console.warn('[telemetry] PostHog client error:', error)

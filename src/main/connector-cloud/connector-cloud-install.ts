@@ -164,7 +164,7 @@ export function createConnectorCloud({
   const slackDrain = installRuntimeBotItemSlackDrain(runtime, store)
   return new ConnectorCloud({
     userDataPath,
-    origin: resolveConnectorOrigin(process.env, environment.isPackaged()),
+    origin: resolveConnectorOrigin(process.env, environment.isPackaged()) ?? '',
     isFenced,
     account: () => connectorAccount(userDataPath),
     ...desktopConnectorCredentials(auth.config, userDataPath),
