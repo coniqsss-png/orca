@@ -222,6 +222,11 @@
     calc((100cqi - var(--composer-atomic-width) - 2px) / 4),
     calc(var(--spacing) * 1.5)
   );
+  box-shadow: var(--chat-composer-shadow);
+}
+
+.native-chat-composer-card [data-composer-control] :is(button, [role='combobox']) {
+  border-radius: 999px;
 }
 
 @media (width >= 40rem) {

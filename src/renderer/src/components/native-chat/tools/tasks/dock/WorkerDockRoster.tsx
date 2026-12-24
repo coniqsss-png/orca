@@ -277,7 +277,7 @@ export function WorkerDockRoster(props: {
           className={cn(
             WORKER_DOCK_SURFACE_CLASS,
             // Above the panel, which a short pane may drop over it.
-            'relative z-30 flex max-w-full overflow-hidden rounded-xl shadow-sm'
+            'relative z-30 flex max-w-full overflow-hidden rounded-2xl shadow-sm'
           )}
         >
           <WorkerDockPill
@@ -319,7 +319,7 @@ export function WorkerDockRoster(props: {
             inert={!props.expanded}
             className={cn(
               WORKER_DOCK_SURFACE_CLASS,
-              'relative z-20 flex w-full max-w-[36.25rem] origin-bottom flex-col rounded-xl shadow-floating',
+              'relative z-20 flex w-full max-w-[36.25rem] origin-bottom flex-col rounded-2xl shadow-floating',
               // The popover recipe, compositor-only: fade with a small rise and scale.
               'duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.985] data-[state=open]:slide-in-from-bottom-1 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.985] data-[state=closed]:slide-out-to-bottom-1 data-[state=closed]:fill-mode-forwards motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
               // Bridges the gap to the chip, so crossing it never leaves the hover zone.

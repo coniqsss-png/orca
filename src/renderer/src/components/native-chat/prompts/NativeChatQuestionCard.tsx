@@ -309,7 +309,7 @@ export function NativeChatQuestionCard({
           className={cn(
             'flex min-h-0 flex-col',
             joinedAbove !== null &&
-              'rounded-xl shadow-sm [&_[data-native-chat-joined-card]]:border-primary/28'
+              'rounded-2xl shadow-sm [&_[data-native-chat-joined-card]]:border-primary/28'
           )}
         >
           {joinedAbove}
