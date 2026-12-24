@@ -1,7 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import { track } from '@/diagnostics/telemetry/telemetry'
-import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
 import {
   buildNestedRepoScanTelemetry,
   createNestedRepoTelemetryAttemptId
@@ -12,30 +11,31 @@ import type { RepoSlice } from '@/store/repos/repo-state'
 import type { AppState } from '@/store/types'
 import type { ShowNestedRepoReviewArgs } from '../nested-import/useAddRepoNestedReviewState'
 import { createNestedRepoScanId } from './add-repo-dialog-types'
-import { confirmNonGitFolderAdd } from './non-git-folder-confirmation'
+import type { FolderAddIntent } from './folder-add-merge-intent'
+import { finishLocalFolderScan } from './finish-local-folder-scan'
 import { translate } from '@/i18n/i18n'
-import { worktreeRefreshOptions } from '../host-selection/add-repo-runtime-owner'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { addRepoBusyLabels } from './add-repo-busy-labels'
 import {
   addLocalPathsForGeneration,
-  heldByWslHostOffer,
   useDroppedLocalPathAutoAdd,
   usePickedLocalPathsAutoAdd,
   type LocalPathAddMode,
   type LocalPathAddResult,
-  type PausedLocalPathAdd,
   type OfferWslHost
 } from './add-repo-local-path-batch'
+import { pickAndAddLocalFolders } from './pick-and-add-local-folders'
 import { runWithFinally } from '@/lib/run-with-finally'
 
 export function useAddRepoLocalFolderFlow({
   isOpen,
   droppedLocalPath,
   pickedLocalPaths = null,
+  mergeFolder = false,
   onPickedPathsUnsettled,
   activeRuntimeEnvironmentId,
   addRepoPath,
+  addNonGitFolder,
   openModal,
   closeModal,
   fetchWorktrees,
@@ -51,10 +51,12 @@ export function useAddRepoLocalFolderFlow({
   isOpen: boolean
   droppedLocalPath: string
   pickedLocalPaths?: readonly string[] | null
+  mergeFolder?: boolean
   /** Close a suppressed start dialog when pre-picked paths finish without opening nested review or another modal. */
   onPickedPathsUnsettled?: () => void
   activeRuntimeEnvironmentId: string | null | undefined
   addRepoPath: RepoSlice['addRepoPath']
+  addNonGitFolder: RepoSlice['addNonGitFolder']
   openModal: AppState['openModal']
   closeModal: () => void
   fetchWorktrees: (repoId: string, options?: WorktreeFetchOptions) => Promise<unknown>
@@ -73,10 +75,12 @@ export function useAddRepoLocalFolderFlow({
   offerWslHost?: OfferWslHost
 }): {
   handleBrowse: () => Promise<void>
+  handleMergeFolder: () => Promise<void>
   resetLocalFolderFlow: () => void
   handleAddLocalPath: (path: string, source: AddRepoExistingWorkspaceSource) => Promise<unknown>
 } {
   const localAddGenRef = useRef(0)
+  const folderAddIntentRef = useRef<FolderAddIntent>(mergeFolder ? 'merge' : 'split')
   const droppedLocalPathHandledRef = useRef<string | null>(null)
   const pickedLocalPathsHandledRef = useRef<readonly string[] | null>(null)
 
@@ -84,7 +88,8 @@ export function useAddRepoLocalFolderFlow({
     localAddGenRef.current++
     droppedLocalPathHandledRef.current = null
     pickedLocalPathsHandledRef.current = null
-  }, [])
+    folderAddIntentRef.current = mergeFolder ? 'merge' : 'split'
+  }, [mergeFolder])
 
   const clearNestedScanState = useCallback((): void => {
     setNestedScanInProgress(false)
@@ -138,11 +143,12 @@ export function useAddRepoLocalFolderFlow({
             })
           setActiveNestedScanId(scanId, activeRuntimeEnvironmentId ?? null)
           setNestedScanInProgress(true)
+          const intent = mergeFolder ? 'merge' : folderAddIntentRef.current
           const scan = await scanNestedRepos(path, undefined, {
             scanId,
             runtimeEnvironmentId: activeRuntimeEnvironmentId ?? null,
             onProgress:
-              mode === 'batch'
+              mode === 'batch' || intent === 'merge'
                 ? undefined
                 : (progressScan) => {
                     if (
@@ -168,51 +174,23 @@ export function useAddRepoLocalFolderFlow({
               scan
             })
           )
-          if (scan?.selectedPathKind === 'non_git_folder' && mode === 'batch') {
-            return { status: 'skipped' }
-          }
-          if (scan?.selectedPathKind === 'non_git_folder' && scan.repos.length > 0) {
-            // Why: a single-folder decision point cannot queue competing batch review states.
-            // Review actions stay disabled until this final show, so it is the one that reports.
-            const projectAdded = new Promise<PausedLocalPathAdd | null>((reportProject) =>
-              showReview({ scan, inProgress: false, reportProject })
-            )
-            return { status: 'paused', projectAdded }
-          }
-          if (scan?.selectedPathKind === 'non_git_folder') {
-            closeModal()
-            const folder = confirmNonGitFolderAdd(openModal, path)
-            return {
-              status: 'paused',
-              projectAdded: folder.then((repo) => (repo ? { repo } : null))
-            }
-          }
-          setAddProjectBusyLabel(addRepoBusyLabels.openingProject())
-          const repo = await addRepoPath(path, undefined, {
-            runtimeEnvironmentId: activeRuntimeEnvironmentId ?? null
+          return finishLocalFolderScan({
+            path,
+            source,
+            scan,
+            intent,
+            mode,
+            isCurrent: () => gen === localAddGenRef.current,
+            activeRuntimeEnvironmentId,
+            addRepoPath,
+            addNonGitFolder,
+            openModal,
+            closeModal,
+            fetchWorktrees,
+            showReview,
+            onGitRepoReady,
+            setAddProjectBusyLabel
           })
-          if (gen !== localAddGenRef.current) {
-            return { status: 'cancelled' }
-          }
-          if (!repo) {
-            return { status: 'failed' }
-          }
-          if (isGitRepoKind(repo)) {
-            // Why: a transient non-authoritative refresh must not strand a persisted repo.
-            const ownerOptions = worktreeRefreshOptions(activeRuntimeEnvironmentId ?? null)
-            await fetchWorktrees(repo.id, ownerOptions)
-            if (gen !== localAddGenRef.current) {
-              return { status: 'cancelled' }
-            }
-            if (mode === 'batch') {
-              return { status: 'completed', repo }
-            }
-            await onGitRepoReady(repo.id, source, ownerOptions.executionHostId)
-          } else {
-            // Folder projects activate their synthetic root through the add flow instead of Git checkout completion.
-            closeModal()
-          }
-          return { status: 'completed', repo }
         },
         () => {
           if (gen === localAddGenRef.current) {
@@ -223,8 +201,10 @@ export function useAddRepoLocalFolderFlow({
     },
     [
       activeRuntimeEnvironmentId,
+      addNonGitFolder,
       addRepoPath,
       clearNestedScanState,
+      mergeFolder,
       closeModal,
       fetchWorktrees,
       onGitRepoReady,
@@ -288,29 +268,24 @@ export function useAddRepoLocalFolderFlow({
     onFinishAttempt: finishAddAttempt
   })
 
-  const handleBrowse = useCallback(async (): Promise<void> => {
-    const gen = ++localAddGenRef.current
-    setIsAdding(true)
-    setAddProjectBusyLabel(addRepoBusyLabels.chooseFolder())
-    await runWithFinally(
-      async () => {
-        const paths = await window.api.repos.pickFolders()
-        if (paths.length === 0 || gen !== localAddGenRef.current) {
-          return
-        }
-        const isCurrent = (): boolean => gen === localAddGenRef.current
-        if (
-          paths.length === 1
-            ? await heldByWslHostOffer(offerWslHost, paths[0], isCurrent)
-            : !isCurrent()
-        ) {
-          return
-        }
-        await handleAddLocalPaths(paths, 'local_folder_picker', gen)
-      },
-      () => finishAddAttempt(gen)
-    )
-  }, [finishAddAttempt, handleAddLocalPaths, offerWslHost, setAddProjectBusyLabel, setIsAdding])
+  const pickFolders = useCallback(
+    (intent: FolderAddIntent) => {
+      folderAddIntentRef.current = intent
+      return pickAndAddLocalFolders({
+        nextGen: () => ++localAddGenRef.current,
+        isCurrentGen: (gen) => gen === localAddGenRef.current,
+        setIsAdding,
+        setAddProjectBusyLabel,
+        offerWslHost,
+        addPaths: handleAddLocalPaths,
+        finishAddAttempt
+      })
+    },
+    [finishAddAttempt, handleAddLocalPaths, offerWslHost, setAddProjectBusyLabel, setIsAdding]
+  )
 
-  return { handleBrowse, resetLocalFolderFlow, handleAddLocalPath }
+  const handleBrowse = useCallback(() => pickFolders('split'), [pickFolders])
+  const handleMergeFolder = useCallback(() => pickFolders('merge'), [pickFolders])
+
+  return { handleBrowse, handleMergeFolder, resetLocalFolderFlow, handleAddLocalPath }
 }

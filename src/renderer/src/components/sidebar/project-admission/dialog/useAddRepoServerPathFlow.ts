@@ -23,6 +23,7 @@ import {
 import { getWindowsPathAccess } from '@/lib/files/os-open/windows-path-access'
 import type { AddRepoPathOptions } from '@/store/repos/repo-state'
 import { addRepoBusyLabels } from './add-repo-busy-labels'
+import { nestedFolderAddDecision } from './folder-add-merge-intent'
 import { runWithFinally } from '@/lib/run-with-finally'
 
 type ShowNestedRepoReview = (args: {
@@ -39,6 +40,7 @@ type ShowNestedRepoReview = (args: {
 export function useAddRepoServerPathFlow({
   addRepoPath,
   addNonGitFolder,
+  mergeFolder = false,
   activeRuntimeEnvironmentId,
   closeModal,
   fetchWorktrees,
@@ -57,6 +59,7 @@ export function useAddRepoServerPathFlow({
     options?: AddRepoPathOptions
   ) => Promise<Repo | null>
   addNonGitFolder: (path: string, options?: AddRepoPathOptions) => Promise<Repo | null>
+  mergeFolder?: boolean
   activeRuntimeEnvironmentId: string | null
   closeModal: () => void
   fetchWorktrees: (repoId: string, options?: WorktreeFetchOptions) => Promise<unknown>
@@ -123,7 +126,7 @@ export function useAddRepoServerPathFlow({
       )
       await runWithFinally(
         async () => {
-          if (kind === 'git') {
+          if (kind === 'git' || mergeFolder) {
             const attemptId = createNestedRepoTelemetryAttemptId()
             const runtimeKind = getNestedRepoRuntimeKind(null)
             const supportsStreamingScan = runtimeKind !== 'runtime'
@@ -134,7 +137,7 @@ export function useAddRepoServerPathFlow({
             }
             const scan = await scanNestedRepos(path, undefined, {
               runtimeEnvironmentId: activeRuntimeEnvironmentId,
-              ...(scanId
+              ...(scanId && !mergeFolder
                 ? {
                     scanId,
                     onProgress: (progressScan: NestedRepoScanResult) => {
@@ -173,7 +176,8 @@ export function useAddRepoServerPathFlow({
                 scan
               })
             )
-            if (scan?.selectedPathKind === 'non_git_folder' && scan.repos.length > 0) {
+            const decision = nestedFolderAddDecision(mergeFolder ? 'merge' : 'split', scan)
+            if (decision === 'nested-review' && scan) {
               showNestedRepoReview({
                 scan,
                 selectedPath: path,
@@ -184,6 +188,19 @@ export function useAddRepoServerPathFlow({
                 scanId,
                 runtimeEnvironmentId: activeRuntimeEnvironmentId
               })
+              return
+            }
+            if (decision === 'merge-folder') {
+              const folder = await addNonGitFolder(path, {
+                runtimeEnvironmentId: activeRuntimeEnvironmentId,
+                onWindowsDriveRefusal
+              })
+              if (gen !== serverAddGenRef.current) {
+                return
+              }
+              if (folder) {
+                closeModal()
+              }
               return
             }
           }
@@ -226,6 +243,7 @@ export function useAddRepoServerPathFlow({
     [
       addRepoPath,
       addNonGitFolder,
+      mergeFolder,
       activeRuntimeEnvironmentId,
       closeModal,
       fetchWorktrees,

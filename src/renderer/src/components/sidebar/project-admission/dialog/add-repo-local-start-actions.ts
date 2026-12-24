@@ -1,10 +1,11 @@
 import type { ComponentType } from 'react'
-import { FolderOpen, Globe, Monitor, Plus } from 'lucide-react'
+import { Combine, FolderOpen, Globe, Monitor, Plus } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
 export type AddRepoLocalStartActionHandlers = {
   onBrowse: () => void
+  onMergeFolder: () => void
   onOpenCloneStep: () => void
   onOpenRemoteStep: () => void
   onOpenCreateStep: () => void
@@ -14,7 +15,7 @@ export type AddRepoLocalStartActionHandlers = {
 }
 
 export type AddRepoLocalStartAction = {
-  kind: 'browse' | 'clone' | 'remote' | 'create'
+  kind: 'browse' | 'merge' | 'clone' | 'remote' | 'create'
   icon: ComponentType<{ className?: string }>
   title: string
   description: string
@@ -25,6 +26,7 @@ export type AddRepoLocalStartAction = {
 export function getAddRepoLocalStartActions(
   {
     onBrowse,
+    onMergeFolder,
     onOpenCloneStep,
     onOpenRemoteStep,
     onOpenCreateStep,
@@ -70,6 +72,16 @@ export function getAddRepoLocalStartActions(
         onClick: onOpenRemoteStep
       }
     : null
+  const merge = {
+    kind: 'merge' as const,
+    icon: Combine,
+    title: t('auto.components.sidebar.add.repo.local.start.actions.mergeFolder', 'Merge folder'),
+    description: t(
+      'auto.components.sidebar.add.repo.local.start.actions.mergeFolderDescription',
+      'Add the whole folder as one project, including every subdirectory'
+    ),
+    onClick: onMergeFolder
+  }
   const clone = {
     kind: 'clone' as const,
     icon: Globe,
@@ -94,7 +106,7 @@ export function getAddRepoLocalStartActions(
     onClick: onOpenCreateStep
   }
 
-  const secondaryActions = remote ? [clone, remote, create] : [clone, create]
+  const secondaryActions = remote ? [merge, clone, remote, create] : [merge, clone, create]
 
   return { primaryAction, secondaryActions }
 }

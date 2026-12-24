@@ -3,7 +3,7 @@ import type { WslHostWindowsDriveRefusal } from '../../../../../../shared/remote
 
 export type AddRepoDialogStep = 'add' | 'clone' | 'remote' | 'server-path' | 'create' | 'nested'
 
-export type AddProjectMenuAction = 'browse' | 'clone' | 'create'
+export type AddProjectMenuAction = 'browse' | 'merge' | 'clone' | 'create'
 
 export type AddRepoDialogEntryRequest =
   | {
@@ -12,18 +12,22 @@ export type AddRepoDialogEntryRequest =
       hostId: ExecutionHostId | null
       /** Clone only: prefills the URL. */
       cloneUrl?: string
+      /** Merge adds a parent folder as one project instead of splitting nested repos. */
+      merge?: boolean
     }
   | {
       id: number
       kind: 'picked-local-paths'
       paths: readonly string[]
       hostId: ExecutionHostId
+      merge?: boolean
     }
   | {
       id: number
       kind: 'picked-wsl-host-path'
       hostId: ExecutionHostId
       path: string
+      merge?: boolean
     }
   | {
       id: number

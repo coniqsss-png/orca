@@ -52,6 +52,7 @@ export function AddRepoNestedImportStep({
   >(null)
   const noRepositoriesSelected = selectedPaths.size === 0
   const showOpenAsFolderSpinner = isAdding && pendingImportMode === 'folder'
+  const showMergeFolder = !noRepositoriesSelected
   const showSeparateSpinner =
     isAdding && (pendingImportMode === 'separate' || pendingImportMode === 'group')
   const showProjectSpinner = isAdding && pendingImportMode === 'project'
@@ -186,6 +187,16 @@ export function AddRepoNestedImportStep({
               >
                 {showOpenAsFolderSpinner ? <Loader2 className="size-3.5 animate-spin" /> : null}
                 {t('auto.components.sidebar.AddRepoNestedImportStep.e52454b7f6', 'Open as Folder')}
+              </Button>
+            ) : null}
+            {showMergeFolder ? (
+              <Button
+                onClick={handleOpenAsFolder}
+                disabled={isAdding || scanInProgress}
+                variant="secondary"
+              >
+                {showOpenAsFolderSpinner ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                {t('auto.components.sidebar.AddRepoNestedImportStep.mergeFolder', 'Merge folder')}
               </Button>
             ) : null}
             <Button

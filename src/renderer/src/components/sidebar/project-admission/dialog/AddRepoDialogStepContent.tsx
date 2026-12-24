@@ -61,6 +61,7 @@ type AddRepoDialogStepContentProps = {
   createRuntimeParentStatus: 'idle' | 'checking' | 'failed'
   createParentDefaultPending: boolean
   onBrowse: () => void
+  onMergeFolder: () => void
   onOpenCloneStep: () => void
   onOpenCreateStep: () => void
   onOpenRemoteStep: (targetId?: string | null) => void
@@ -131,6 +132,7 @@ export function AddRepoDialogStepContent({
   createRuntimeParentStatus,
   createParentDefaultPending,
   onBrowse,
+  onMergeFolder,
   onOpenCloneStep,
   onOpenCreateStep,
   onOpenRemoteStep,
@@ -177,6 +179,7 @@ export function AddRepoDialogStepContent({
         browseHostKind={browseHostKind}
         offersServerSshHosts={serverSsh !== null}
         onBrowse={onBrowse}
+        onMergeFolder={onMergeFolder}
         onOpenCloneStep={onOpenCloneStep}
         onOpenRemoteStep={onOpenRemoteStep}
         onOpenCreateStep={onOpenCreateStep}

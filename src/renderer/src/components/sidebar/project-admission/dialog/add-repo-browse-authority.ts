@@ -23,3 +23,16 @@ export function routeAddRepoBrowse(
     actions.browseLocal()
   }
 }
+
+export function routeAddRepoFolderPick(
+  host: ParsedExecutionHost | null,
+  pickLocal: () => void,
+  openRuntimePath: () => void,
+  browseWslHost?: (() => void) | null
+): void {
+  routeAddRepoBrowse(host, {
+    browseLocal: pickLocal,
+    browseRuntime: openRuntimePath,
+    browseWslHost
+  })
+}

@@ -9069,7 +9069,8 @@
           "multiRepoPromptDescription": "Recommended when these repositories belong together. Orca creates one project with coordinated multi-repo worktrees and unified Source Control.",
           "projectNameLabel": "Project name",
           "groupSeparatelyInSidebar": "Group in sidebar when importing separately",
-          "createMultiRepoProject": "Create Multi-Repo Project"
+          "createMultiRepoProject": "Create Multi-Repo Project",
+          "mergeFolder": "Merge folder"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
@@ -9869,6 +9870,8 @@
                   "serverSshManagedServerGuidance": "Not available through another server. Connect to that host's managed Orca server directly, or open a folder on this server.",
                   "fb4fc5380e": "Local project, Git repo, or folder with many repos",
                   "2281fdc8c7": "Browse folder",
+                  "mergeFolder": "Merge folder",
+                  "mergeFolderDescription": "Add the whole folder as one project, including every subdirectory",
                   "runtimeBrowseDescription": "Existing Git repository or folder on this host"
                 }
               }
@@ -10529,6 +10532,7 @@
           "projectHost": "Project host",
           "addRemoteHost": "Add remote host…",
           "browseFolder": "Browse folder…",
+          "mergeFolder": "Merge folder…",
           "cloneFromUrl": "Clone from URL…",
           "createNewProject": "Create new project…"
         },

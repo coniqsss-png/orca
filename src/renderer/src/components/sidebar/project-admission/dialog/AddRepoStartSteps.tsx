@@ -44,6 +44,7 @@ type AddRepoLocalStartStepProps = {
   browseHostKind?: 'local' | 'runtime'
   offersServerSshHosts?: boolean
   onBrowse: () => void
+  onMergeFolder: () => void
   onOpenCloneStep: () => void
   onOpenRemoteStep: () => void
   onOpenCreateStep: () => void
@@ -62,6 +63,7 @@ export function AddRepoLocalStartStep({
   browseHostKind = 'local',
   offersServerSshHosts,
   onBrowse,
+  onMergeFolder,
   onOpenCloneStep,
   onOpenRemoteStep,
   onOpenCreateStep,
@@ -74,6 +76,7 @@ export function AddRepoLocalStartStep({
   const { primaryAction, secondaryActions } = getAddRepoLocalStartActions(
     {
       onBrowse,
+      onMergeFolder,
       onOpenCloneStep,
       onOpenRemoteStep,
       onOpenCreateStep,
