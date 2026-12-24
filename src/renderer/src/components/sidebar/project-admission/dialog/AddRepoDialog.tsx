@@ -176,7 +176,7 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
     pickedLocalPaths: modalPaths.pickedLocalPaths,
     mergeFolder: modalPaths.mergeFolder,
     onPickedPathsUnsettled: closeModal,
-    activeRuntimeEnvironmentId: selectedRuntimeEnvironmentId,
+    runtimeEnvironmentId: selectedRuntimeEnvironmentId,
     addRepoPath,
     addNonGitFolder,
     openModal,

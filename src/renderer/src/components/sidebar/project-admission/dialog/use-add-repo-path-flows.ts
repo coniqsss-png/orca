@@ -16,7 +16,7 @@ export function useAddRepoPathFlows(args: {
   pickedLocalPaths: readonly string[] | null
   mergeFolder: boolean
   onPickedPathsUnsettled: () => void
-  activeRuntimeEnvironmentId: string | null | undefined
+  runtimeEnvironmentId: string | null | undefined
   addRepoPath: RepoSlice['addRepoPath']
   addNonGitFolder: RepoSlice['addNonGitFolder']
   openModal: AppState['openModal']
@@ -43,7 +43,7 @@ export function useAddRepoPathFlows(args: {
     pickedLocalPaths: args.pickedLocalPaths,
     mergeFolder: args.mergeFolder,
     onPickedPathsUnsettled: args.onPickedPathsUnsettled,
-    activeRuntimeEnvironmentId: args.activeRuntimeEnvironmentId,
+    activeRuntimeEnvironmentId: args.runtimeEnvironmentId,
     addRepoPath: args.addRepoPath,
     addNonGitFolder: args.addNonGitFolder,
     openModal: args.openModal,
@@ -62,7 +62,7 @@ export function useAddRepoPathFlows(args: {
     addRepoPath: args.addRepoPath,
     addNonGitFolder: args.addNonGitFolder,
     mergeFolder: args.mergeFolder,
-    activeRuntimeEnvironmentId: args.activeRuntimeEnvironmentId ?? null,
+    activeRuntimeEnvironmentId: args.runtimeEnvironmentId ?? null,
     closeModal: args.closeModal,
     fetchWorktrees: args.fetchWorktrees,
     getNestedRepoRuntimeKind: args.getNestedRepoRuntimeKind,

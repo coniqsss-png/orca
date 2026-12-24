@@ -181,7 +181,7 @@ export function useAddRepoLocalFolderFlow({
             intent,
             mode,
             isCurrent: () => gen === localAddGenRef.current,
-            activeRuntimeEnvironmentId,
+            runtimeEnvironmentId: activeRuntimeEnvironmentId,
             addRepoPath,
             addNonGitFolder,
             openModal,

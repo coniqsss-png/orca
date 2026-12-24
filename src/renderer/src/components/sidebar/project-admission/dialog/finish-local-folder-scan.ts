@@ -23,7 +23,7 @@ export async function finishLocalFolderScan(args: {
   intent: FolderAddIntent
   mode: LocalPathAddMode
   isCurrent: () => boolean
-  activeRuntimeEnvironmentId: string | null | undefined
+  runtimeEnvironmentId: string | null | undefined
   addRepoPath: RepoSlice['addRepoPath']
   addNonGitFolder: RepoSlice['addNonGitFolder']
   openModal: AppState['openModal']
@@ -61,7 +61,7 @@ export async function finishLocalFolderScan(args: {
   if (decision === 'merge-folder') {
     args.setAddProjectBusyLabel(addRepoBusyLabels.openingFolder())
     const repo = await args.addNonGitFolder(args.path, {
-      runtimeEnvironmentId: args.activeRuntimeEnvironmentId ?? null
+      runtimeEnvironmentId: args.runtimeEnvironmentId ?? null
     })
     if (!args.isCurrent()) {
       return { status: 'cancelled' }
@@ -74,7 +74,7 @@ export async function finishLocalFolderScan(args: {
   }
   args.setAddProjectBusyLabel(addRepoBusyLabels.openingProject())
   const repo = await args.addRepoPath(args.path, undefined, {
-    runtimeEnvironmentId: args.activeRuntimeEnvironmentId ?? null
+    runtimeEnvironmentId: args.runtimeEnvironmentId ?? null
   })
   if (!args.isCurrent()) {
     return { status: 'cancelled' }
@@ -83,7 +83,7 @@ export async function finishLocalFolderScan(args: {
     return { status: 'failed' }
   }
   if (isGitRepoKind(repo)) {
-    const ownerOptions = worktreeRefreshOptions(args.activeRuntimeEnvironmentId ?? null)
+    const ownerOptions = worktreeRefreshOptions(args.runtimeEnvironmentId ?? null)
     await args.fetchWorktrees(repo.id, ownerOptions)
     if (!args.isCurrent()) {
       return { status: 'cancelled' }
