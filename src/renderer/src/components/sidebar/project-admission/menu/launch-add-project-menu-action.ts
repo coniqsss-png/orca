@@ -40,6 +40,7 @@ export async function launchAddProjectMenuAction({
     return
   }
 
+  const merge = action === 'merge'
   const parsedHost = parseExecutionHostId(hostId)
   if (parsedHost?.kind === 'local') {
     const paths = await window.api.repos.pickFolders()
@@ -50,7 +51,8 @@ export async function launchAddProjectMenuAction({
       id: allocateEntryRequestId(),
       kind: 'picked-local-paths',
       paths,
-      hostId: LOCAL_EXECUTION_HOST_ID
+      hostId: LOCAL_EXECUTION_HOST_ID,
+      ...(merge ? { merge: true } : {})
     })
     return
   }
@@ -84,11 +86,17 @@ export async function launchAddProjectMenuAction({
         id: allocateEntryRequestId(),
         kind: 'picked-wsl-host-path',
         hostId,
-        path: linuxPath
+        path: linuxPath,
+        ...(merge ? { merge: true } : {})
       })
       return
     }
 
-    onOpenEntryRequest({ id: allocateEntryRequestId(), kind: 'browse-runtime', hostId })
+    onOpenEntryRequest({
+      id: allocateEntryRequestId(),
+      kind: 'browse-runtime',
+      hostId,
+      ...(merge ? { merge: true } : {})
+    })
   }
 }

@@ -4,8 +4,7 @@ import { useRemoteRepo } from './AddRepoSteps'
 import { useCreateRepo } from '../create/useCreateRepo'
 import { AddRepoDialogStepContent } from './AddRepoDialogStepContent'
 import { useAddRepoCloneFlow } from './useAddRepoCloneFlow'
-import { useAddRepoLocalFolderFlow } from './useAddRepoLocalFolderFlow'
-import { useAddRepoServerPathFlow } from './useAddRepoServerPathFlow'
+import { useAddRepoPathFlows } from './use-add-repo-path-flows'
 import { useAddRepoHostSelection } from '../host-selection/use-add-repo-host-selection'
 import { useCompleteGitRepoAdd } from '../completion/use-complete-git-repo-add'
 import { useCreateProjectDefaults } from '../create/useCreateProjectDefaults'
@@ -17,7 +16,7 @@ import {
   useAddRepoHostedController,
   type AddRepoDialogProps
 } from '../host-selection/use-add-repo-hosted-controller'
-import { routeAddRepoBrowse } from './add-repo-browse-authority'
+import { routeAddRepoFolderPick } from './add-repo-browse-authority'
 import { useAddRepoWslHostPaths } from '../host-selection/use-add-repo-wsl-host-paths'
 import { useAddRepoDialogModalPaths } from './use-add-repo-dialog-modal-paths'
 import { useAddRepoEntryStepState, useApplyEntryRequest } from './use-add-repo-entry-request-state'
@@ -161,13 +160,25 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
   })
 
   const wslHostOffer = useAddRepoWslHostOffer(isOpen, hostSelection, modalPaths.droppedHostPath)
-  const { handleBrowse, resetLocalFolderFlow, handleAddLocalPath } = useAddRepoLocalFolderFlow({
+  const {
+    handleBrowse,
+    handleMergeFolder,
+    resetLocalFolderFlow,
+    handleAddLocalPath,
+    serverPath,
+    isAddingServerPath,
+    setServerPath,
+    resetServerPathFlow,
+    handleAddServerPath
+  } = useAddRepoPathFlows({
     isOpen,
     droppedLocalPath: modalPaths.droppedLocalPath,
     pickedLocalPaths: modalPaths.pickedLocalPaths,
+    mergeFolder: modalPaths.mergeFolder,
     onPickedPathsUnsettled: closeModal,
-    activeRuntimeEnvironmentId: selectedRuntimeEnvironmentId,
+    runtimeEnvironmentId: selectedRuntimeEnvironmentId,
     addRepoPath,
+    addNonGitFolder,
     openModal,
     closeModal: closeForFolderHandoff,
     fetchWorktrees,
@@ -175,30 +186,11 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
     setActiveNestedScanId,
     setNestedScanInProgress,
     showNestedRepoReview,
+    getNestedRepoRuntimeKind,
     onGitRepoReady: completeGitRepoAdd,
     setIsAdding,
     setAddProjectBusyLabel,
-    offerWslHost: wslHostOffer.offer
-  })
-  const {
-    serverPath,
-    isAddingServerPath,
-    setServerPath,
-    resetServerPathFlow,
-    handleAddServerPath
-  } = useAddRepoServerPathFlow({
-    addRepoPath,
-    addNonGitFolder,
-    activeRuntimeEnvironmentId: selectedRuntimeEnvironmentId,
-    closeModal: closeForFolderHandoff,
-    fetchWorktrees,
-    getNestedRepoRuntimeKind,
-    scanNestedRepos,
-    setActiveNestedScanId,
-    setNestedScanInProgress,
-    showNestedRepoReview,
-    onGitRepoReady: completeGitRepoAdd,
-    setAddProjectBusyLabel,
+    offerWslHost: wslHostOffer.offer,
     onWindowsDriveRefusal: (refusal) => windowsDrive.showRefusal(refusal)
   })
 
@@ -273,6 +265,10 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
   }
 
   const startStepNotice = windowsDrive.notice ?? wslHostOffer.notice(handleAddLocalPath)
+  const openRuntimePath = (): void => {
+    clearPrefilledServerPath()
+    setStep('server-path')
+  }
   const directEntry = modalPaths.entryRequest !== null
   const suppressStartStep = modalPaths.entryRequest?.kind === 'picked-local-paths'
   const chromeOpen = isOpen && (!suppressStartStep || step !== 'add' || startStepNotice !== null)
@@ -353,14 +349,20 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
         createParentDefaultPending={createParentDefaultPending}
         manualCreateParentEntry={Boolean(selectedRuntimeEnvironmentId)}
         onBrowse={() =>
-          routeAddRepoBrowse(hostSelection.selectedParsedHost, {
-            browseLocal: () => void handleBrowse(),
-            browseRuntime: () => {
-              clearPrefilledServerPath()
-              setStep('server-path')
-            },
+          routeAddRepoFolderPick(
+            hostSelection.selectedParsedHost,
+            () => void handleBrowse(),
+            openRuntimePath,
             browseWslHost
-          })
+          )
+        }
+        onMergeFolder={() =>
+          routeAddRepoFolderPick(
+            hostSelection.selectedParsedHost,
+            () => void handleMergeFolder(),
+            openRuntimePath,
+            browseWslHost
+          )
         }
         onOpenCloneStep={openHostStep('clone', setCloneError)}
         onOpenCreateStep={openHostStep('create', createRepo.setCreateError)}

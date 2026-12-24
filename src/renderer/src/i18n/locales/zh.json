@@ -7871,7 +7871,8 @@
           "multiRepoPromptDescription": "当这些仓库属于同一项目时推荐使用。Orca 将创建一个包含协同多仓库工作树和统一源代码管理的项目。",
           "projectNameLabel": "项目名称",
           "groupSeparatelyInSidebar": "分别导入时在侧边栏中分组",
-          "createMultiRepoProject": "创建多仓库项目"
+          "createMultiRepoProject": "创建多仓库项目",
+          "mergeFolder": "合并文件夹"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
@@ -8683,6 +8684,8 @@
                   "serverSshManagedServerGuidance": "无法通过其他服务器使用。请直接连接到该主机的托管 Orca 服务器，或在此服务器上打开文件夹。",
                   "fb4fc5380e": "本地项目、Git 仓库或包含多个仓库的文件夹",
                   "2281fdc8c7": "浏览文件夹",
+                  "mergeFolder": "合并文件夹",
+                  "mergeFolderDescription": "把整个文件夹作为一个项目加入，包含其中所有子目录",
                   "runtimeBrowseDescription": "此主机上的现有 Git 仓库或文件夹"
                 }
               }
@@ -9360,6 +9363,7 @@
           "projectHost": "项目主机",
           "addRemoteHost": "添加远程主机…",
           "browseFolder": "浏览文件夹…",
+          "mergeFolder": "合并文件夹…",
           "cloneFromUrl": "从 URL 克隆…",
           "createNewProject": "创建新项目…"
         },

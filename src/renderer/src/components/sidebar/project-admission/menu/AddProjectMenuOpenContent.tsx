@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { FolderOpen, Globe, Plus, type LucideIcon } from 'lucide-react'
+import { Combine, FolderOpen, Globe, Plus, type LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import {
   DropdownMenuContent,
@@ -32,6 +32,11 @@ const ACTION_ITEMS: readonly {
     Icon: FolderOpen,
     label: (t) => t('auto.components.sidebar.AddProjectMenu.browseFolder', 'Browse folder…'),
     showShortcut: true
+  },
+  {
+    action: 'merge',
+    Icon: Combine,
+    label: (t) => t('auto.components.sidebar.AddProjectMenu.mergeFolder', 'Merge folder…')
   },
   {
     action: 'clone',

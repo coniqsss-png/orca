@@ -9032,7 +9032,8 @@
           "multiRepoPromptDescription": "當這些存放庫屬於同一個專案時建議使用。Orca 會建立單一專案，提供協調運作的多存放庫工作樹和統一的原始碼控制。",
           "projectNameLabel": "專案名稱",
           "groupSeparatelyInSidebar": "分開匯入時在側邊欄中歸為群組",
-          "createMultiRepoProject": "建立多存放庫專案"
+          "createMultiRepoProject": "建立多存放庫專案",
+          "mergeFolder": "合併資料夾"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
@@ -9832,6 +9833,8 @@
                   "serverSshManagedServerGuidance": "無法透過其他伺服器使用。請直接連線至該主機的受管理 Orca 伺服器，或在此伺服器上開啟資料夾。",
                   "fb4fc5380e": "本機專案、Git 存放庫或包含多個存放庫的資料夾",
                   "2281fdc8c7": "瀏覽資料夾",
+                  "mergeFolder": "合併資料夾",
+                  "mergeFolderDescription": "把整個資料夾作為一個專案加入，包含其中所有子目錄",
                   "runtimeBrowseDescription": "此主機上的現有 Git 存放庫或資料夾"
                 }
               }
@@ -10492,6 +10495,7 @@
           "projectHost": "專案主機",
           "addRemoteHost": "新增遠端主機…",
           "browseFolder": "瀏覽資料夾…",
+          "mergeFolder": "合併資料夾…",
           "cloneFromUrl": "從 URL 複製…",
           "createNewProject": "建立新專案…"
         },
