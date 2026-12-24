@@ -143,10 +143,8 @@ it.each(['darwin', 'linux', 'win32', 'windows-bridge'] as const)(
       await applyProxyToElectronUpdaterSession({ httpProxyUrl: 'http://old.test' })
       await applyProxyToElectronUpdaterSession({ httpProxyUrl: 'http://first.test' })
       expect(fromPartition).not.toHaveBeenCalled()
-      const { prepareElectronUpdaterProxySession } =
-        await import('./electron-updater-proxy-session')
-      prepareElectronUpdaterProxySession()
-      request()
+      const { UpdaterSetup } = await import('./updater-setup')
+      new UpdaterSetup().checkForUpdatesFromMenu()
     }
     await started.promise
     if (bridge) {
