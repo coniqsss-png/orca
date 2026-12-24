@@ -237,6 +237,10 @@ export class ArtifactCloudService {
     options: ArtifactCloudOptions,
     operation: (token: string, apiUrl: string, auth: ArtifactAuthContext) => Promise<T>
   ): Promise<ArtifactCloudOperation<T>> {
+    const config = getOrcaCloudAuthConfig()
+    if (!config.configured) {
+      return { status: 'unconfigured', message: config.setupMessage }
+    }
     const apiUrl = resolveArtifactCloudApiUrl(options.apiUrl)
     const active = ensureActiveOrcaProfile(this.userDataPath)
     prepareArtifactCloudUse(active.profile, this.userDataPath)
@@ -262,10 +266,6 @@ export class ArtifactCloudService {
         status: 'ok',
         value
       }
-    }
-    const config = getOrcaCloudAuthConfig()
-    if (!config.configured) {
-      return { status: 'unconfigured', message: config.setupMessage }
     }
     const result = await runWithFreshOrcaCloudSession(
       config.config,

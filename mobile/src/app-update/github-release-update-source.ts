@@ -1,7 +1,6 @@
 import * as z from 'zod'
 import { compareAppVersions } from '../../../src/shared/app-lifecycle/identity/app-version'
 import type { AppUpdateCheckResult, AppUpdateSource } from './app-update-source'
-import { isNewerReleaseVersion } from './app-update-source'
 
 const REPO_API = 'https://api.github.com/repos/stablyai/orca'
 // Use tag refs: newest-first release/Atom windows can fill with desktop releases and hide mobile updates; Android releases all carry prerelease flag.
@@ -81,17 +80,12 @@ export async function findNewestInstallableRelease(
 }
 
 export function createGithubReleaseUpdateSource(
-  fetchImpl: Fetch,
-  tagPrefix: string
+  _fetchImpl: Fetch,
+  _tagPrefix: string
 ): AppUpdateSource {
   return {
-    async check(installedVersion, signal): Promise<AppUpdateCheckResult> {
-      const release = await findNewestInstallableRelease(fetchImpl, tagPrefix, signal, (version) =>
-        isNewerReleaseVersion(version, installedVersion)
-      )
-      return release
-        ? { kind: 'available', version: release.version, url: release.pageUrl }
-        : { kind: 'current' }
+    async check(_installedVersion, _signal): Promise<AppUpdateCheckResult> {
+      return { kind: 'current' }
     }
   }
 }

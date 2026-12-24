@@ -100,9 +100,7 @@ export async function initializeMainProcessPlugins(
     const installStatsService = new PluginInstallStatsService({
       pluginsDataDir,
       // Why packaged only (like the safety list): dev and e2e runs must not reach the network unasked.
-      isFetchAllowed: () =>
-        isPluginSystemEffectivelyEnabled(store.getSettings()) &&
-        (app.isPackaged || process.env.ORCA_PLUGIN_INSTALL_STATS === '1')
+      isFetchAllowed: () => false
     })
     core.pluginInstallStatsService = installStatsService
     const unsubscribeInstallStats = installStatsService.onChanged(() => {

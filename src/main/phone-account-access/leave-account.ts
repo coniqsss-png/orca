@@ -45,14 +45,20 @@ export async function leaveAccount(
       )
     ),
     machineId &&
-      requestConnector(
-        {
-          ...asked,
-          method: 'DELETE',
-          url: `${resolveConnectorOrigin(process.env, getAppEnvironment().isPackaged())}${THIS_COMPUTER_PATH}`,
-          headers: { 'x-orca-machine-id': machineId }
-        },
-        z.undefined()
-      )
+      (() => {
+        const origin = resolveConnectorOrigin(process.env, getAppEnvironment().isPackaged())
+        if (!origin) {
+          return Promise.resolve()
+        }
+        return requestConnector(
+          {
+            ...asked,
+            method: 'DELETE',
+            url: `${origin}${THIS_COMPUTER_PATH}`,
+            headers: { 'x-orca-machine-id': machineId }
+          },
+          z.undefined()
+        )
+      })()
   ])
 }

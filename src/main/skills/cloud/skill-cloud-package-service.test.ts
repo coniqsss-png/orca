@@ -33,9 +33,15 @@ describe('SkillCloudService public writes', () => {
     setMainHttpClient(null)
     sharing.enabled = true
     team.blocked = false
+    delete process.env.ORCA_ARTIFACTS_API_URL
   })
 
+  const useShareHost = (): void => {
+    process.env.ORCA_ARTIFACTS_API_URL = 'https://share.example.test'
+  }
+
   it('stops a write a team blocks while the network is still getting ready', async () => {
+    useShareHost()
     const sent = vi.fn()
     setMainHttpClient({
       fetch: async (_url, init) => {
@@ -53,6 +59,7 @@ describe('SkillCloudService public writes', () => {
   })
 
   it('reports the refusal rather than a version that is already published', async () => {
+    useShareHost()
     setMainHttpClient({
       fetch: async () => {
         team.blocked = true
@@ -75,6 +82,7 @@ describe('SkillCloudService public writes', () => {
   })
 
   it('rechecks sharing after the sign-in refresh, before any request', async () => {
+    useShareHost()
     const fetch = vi.fn(async () => Response.json({}))
     setMainHttpClient({ fetch, proxySession: () => null })
     const service = new SkillCloudService('/unused')

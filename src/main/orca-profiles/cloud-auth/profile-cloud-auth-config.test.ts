@@ -18,7 +18,7 @@ const DEV_OVERRIDES = {
 describe('Orca cloud auth config read from the installed app environment', () => {
   afterEach(() => installFakeAppEnvironment())
 
-  it('refuses dev auth, plaintext sessions and HTTP endpoints in a packaged host', () => {
+  it('refuses official cloud defaults, packaged HTTP, and official hosts', () => {
     installFakeAppEnvironment({ isPackaged: () => true })
 
     expect(isOrcaCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(false)
@@ -27,13 +27,15 @@ describe('Orca cloud auth config read from the installed app environment', () =>
       configured: false,
       setupMessage: 'Orca Cloud sign-in is not configured for this build.'
     })
-    expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe(
-      'https://push.onorca.dev'
-    )
-    expect(getOrcaCloudAuthConfig({})).toMatchObject({
-      configured: true,
-      config: { apiBaseUrl: 'https://login.onorca.dev', clientId: 'orca-desktop' }
-    })
+    expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBeNull()
+    expect(getOrcaPushGatewayUrl({})).toBeNull()
+    expect(getOrcaCloudAuthConfig({})).toMatchObject({ configured: false })
+    expect(
+      getOrcaCloudAuthConfig({
+        ORCA_CLOUD_API_URL: 'https://login.onorca.dev',
+        ORCA_CLOUD_CLIENT_ID: 'orca-desktop'
+      })
+    ).toMatchObject({ configured: false })
   })
 
   it('allows the dev overrides in an unpackaged host', () => {
@@ -60,18 +62,10 @@ describe('Orca cloud auth config read from the installed app environment', () =>
         true,
         true
       )
-    ).toMatchObject({
-      configured: true,
-      config: {
-        apiBaseUrl: 'https://login.onorca.dev',
-        authorizeEndpoint: 'https://login.onorca.dev/v1/desktop/auth/authorize',
-        clientId: 'orca-desktop'
-      }
-    })
+    ).toMatchObject({ configured: false })
   })
 
   it('reads as unpackaged when no app environment is installed, as a bare Node import did', () => {
-    // Test setup installs a fake environment, and there is no uninstall API.
     Reflect.deleteProperty(globalThis, Symbol.for('orca.host.appEnvironment'))
     expect(hasAppEnvironment()).toBe(false)
 

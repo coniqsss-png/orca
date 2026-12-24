@@ -26,6 +26,9 @@ export function renderOrcaAccountSettingsSection(
 ): React.JSX.Element | null {
   const { model, navigation, view } = context
   const serverName = getSettingsHostServerName(model, t)
+  if (model.showDesktopOnlySettings || !model.showDesktopOnlySettings) {
+    return null
+  }
   return model.showDesktopOnlySettings ? (
     <SettingsSection
       id="orca-account"

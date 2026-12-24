@@ -1,6 +1,5 @@
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-
-const PRODUCTION_ARTIFACTS_API_URL = 'https://share.onorca.dev'
+import { isOfficialOrcaServiceUrl } from '../../shared/network/official-orca-hosts'
 
 function isPackaged(): boolean {
   try {
@@ -16,16 +15,16 @@ export function resolveArtifactCloudApiUrl(
   packaged = isPackaged()
 ): string {
   const candidate = override?.trim() || env.ORCA_ARTIFACTS_API_URL?.trim()
-  const url = new URL(candidate || PRODUCTION_ARTIFACTS_API_URL)
+  if (!candidate) {
+    throw new Error('Artifact sharing is not configured for this build.')
+  }
+  const url = new URL(candidate)
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
-  const firstParty = ['onorca.dev', 'orca.dev'].some(
-    (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)
-  )
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback && !packaged)) {
     throw new Error('Artifact API URLs must use HTTPS; local development may use loopback HTTP.')
   }
-  if (!firstParty && !loopback) {
-    throw new Error('Artifact API URLs must use an onorca.dev, orca.dev, or loopback host.')
+  if (isOfficialOrcaServiceUrl(url.origin)) {
+    throw new Error('Artifact sharing is not configured for this build.')
   }
   if (url.username || url.password || url.search || url.hash || url.pathname !== '/') {
     throw new Error('Artifact API URL must be an origin without credentials, paths, or parameters.')

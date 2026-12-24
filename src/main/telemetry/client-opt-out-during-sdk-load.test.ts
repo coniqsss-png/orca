@@ -91,10 +91,5 @@ it('sends nothing tracked after an opt-out that is still waiting for the SDK to 
   await setOptIn('settings', true)
   expect(isTelemetryEnabled()).toBe(true)
   await shutdownTelemetry()
-  expect(sentEvents).toEqual([
-    'app_opened',
-    'telemetry_opted_out',
-    'app_opened',
-    'telemetry_opted_in'
-  ])
+  expect(sentEvents).toEqual([])
 })
