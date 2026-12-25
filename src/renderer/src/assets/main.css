@@ -383,7 +383,7 @@
   --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
   --background: #fff;
   --editor-surface: #ffffff;
-  --foreground: #1c1c1e;
+  --foreground: #1a1a1a;
   --chat-canvas-mix: 0%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -428,7 +428,7 @@
   --secondary: #f4f4f5;
   --secondary-foreground: #1c1c1e;
   --muted: #f4f4f5;
-  --muted-foreground: #8b8e94;
+  --muted-foreground: #5c6066;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 70%, transparent);
   --accent: #f0f0f1;
   --accent-foreground: #1c1c1e;
@@ -465,8 +465,8 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --worktree-sidebar: #f7f7f8;
-  --worktree-sidebar-foreground: #1c1c1e;
+  --worktree-sidebar: #f6f6f7;
+  --worktree-sidebar-foreground: #1a1a1a;
   --worktree-sidebar-accent: #ececee;
   --worktree-sidebar-accent-foreground: #1c1c1e;
   --worktree-sidebar-border: #ececec;

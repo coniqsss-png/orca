@@ -152,7 +152,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     'Search worktrees and browser tabs'
                   )
           }
-          className="group flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/55 transition-colors hover:bg-worktree-sidebar-accent"
+          className="group flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground transition-colors hover:bg-worktree-sidebar-accent"
         >
           <Search
             className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
@@ -200,7 +200,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
                     artifactsActive
                       ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent'
+                      : 'text-worktree-sidebar-foreground hover:bg-worktree-sidebar-accent'
                   )}
                 >
                   <Files
@@ -230,7 +230,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
                     skillsActive
                       ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent'
+                      : 'text-worktree-sidebar-foreground hover:bg-worktree-sidebar-accent'
                   )}
                 >
                   <BookOpen
@@ -260,7 +260,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
                     automationsActive
                       ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent'
+                      : 'text-worktree-sidebar-foreground hover:bg-worktree-sidebar-accent'
                   )}
                 >
                   <CalendarClock
@@ -291,7 +291,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     'group flex w-full items-center rounded-lg text-[13px] font-medium tracking-tight transition-colors',
                     mobileActive
                       ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent'
+                      : 'text-worktree-sidebar-foreground hover:bg-worktree-sidebar-accent'
                   )}
                 >
                   <button

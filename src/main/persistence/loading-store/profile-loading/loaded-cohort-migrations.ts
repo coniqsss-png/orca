@@ -177,7 +177,7 @@ export class LoadedCohortMigrationOperations {
     }
   }
 
-  /** New profiles start with the rail, Activity Center and Plugins on. Keep missing choices off for existing profiles. */
+  /** New profiles start with Activity Center and Plugins on, and the rail off. Keep missing choices off for existing profiles. */
   keepAppRailAndActivityCenterOffForExistingProfiles(
     state: PersistedState,
     savedProfile: unknown

@@ -92,12 +92,12 @@ const BUILT_IN_CHROME: Record<ThemeLookBase, Omit<ThemeLookPalette, 'terminal'>>
   },
   light: {
     background: '#ffffff',
-    sidebar: '#f7f7f8',
-    foreground: '#1c1c1e',
-    mutedForeground: '#8b8e94',
+    sidebar: '#f6f6f7',
+    foreground: '#1a1a1a',
+    mutedForeground: '#5c6066',
     border: '#ececec',
     accent: '#ececee',
-    primary: '#1c1c1e'
+    primary: '#1a1a1a'
   }
 }
 
