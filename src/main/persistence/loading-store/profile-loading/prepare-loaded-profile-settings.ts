@@ -98,7 +98,9 @@ export function prepareLoadedProfileSettings(
     parsed.settings?.experimentalWslHostsDefaultedOn !== true ||
     parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true ||
     parsed.settings?.nestedWorkerMaxDepthDefaultedToFour !== true ||
-    parsed.settings?.appFontFamilyDefaultedToAnthropicSans !== true
+    parsed.settings?.appFontFamilyDefaultedToAnthropicSans !== true ||
+    parsed.settings?.appFontFamilyDefaultedToSchibsted !== true ||
+    parsed.settings?.terminalFontFamilyDefaultedToJetBrains !== true
   ) {
     markNeedsSave()
   }

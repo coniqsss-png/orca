@@ -89,7 +89,7 @@ function CardTitle({
       showUnreadEmphasis={unread}
       dimReadTitle={!isWindowMarker && props.dimWhenRead === true && !card.isActiveSurface}
       className={cn(
-        card.compactLine ? 'text-xs leading-5' : 'text-[13px] leading-5',
+        card.compactLine ? 'text-xs leading-5' : 'text-sm leading-5',
         quietLine && !unread && !card.isActiveSurface && 'text-muted-foreground'
       )}
       editingClassName="flex-1"

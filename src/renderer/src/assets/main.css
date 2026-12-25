@@ -1,3 +1,8 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
+@import '@fontsource-variable/noto-sans-sc/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght-italic.css';
 @import 'tailwindcss';
 @source not '../**/*.test.{ts,tsx}';
 @source not '../**/*.spec.{ts,tsx}';
@@ -11,27 +16,6 @@
   src: url('./fonts/Geist-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
-}
-
-/* Claude desktop ships these faces locally; they are not redistributed with Orca. */
-@font-face {
-  font-family: 'Anthropic Sans';
-  src:
-    local('Anthropic Sans'), local('anthropic-sans'), local('Anthropic Sans Text'),
-    local('Anthropic Sans Web'), local('Anthropic Sans Web Text');
-  font-weight: 300 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Anthropic Sans';
-  src:
-    local('Anthropic Sans'), local('anthropic-sans'), local('Anthropic Sans Text'),
-    local('Anthropic Sans Web'), local('Anthropic Sans Web Text');
-  font-weight: 300 800;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -355,12 +339,14 @@
   --shell-card-radius: var(--radius-md);
   --shell-card-inset: 0px;
   --app-font-family:
-    'Anthropic Sans', 'anthropic-sans', 'Anthropic Sans Text', 'Anthropic Sans Web',
-    'Anthropic Sans Web Text', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    'Schibsted Grotesk Variable', 'Noto Sans SC Variable', -apple-system, BlinkMacSystemFont,
+    'Segoe UI Variable Text', 'Segoe UI', system-ui, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
-    'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
-    ui-monospace, 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic', monospace;
+    'JetBrains Mono Variable', 'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo,
+    Consolas, 'Liberation Mono', ui-monospace, 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic',
+    monospace;
   --radius: 0.75rem;
   --orca-security-background: #fff;
   --orca-security-foreground: #0a0a0a;
@@ -1334,20 +1320,10 @@ body[data-modal-overlay-open]
     overflow: hidden;
     /* Why: mobile browser chrome changes the visible viewport while open. */
     height: 100dvh;
-    font-family: var(
-      --app-font-family,
-      'Anthropic Sans',
-      'anthropic-sans',
-      'Anthropic Sans Text',
-      'Anthropic Sans Web',
-      'Anthropic Sans Web Text',
-      'Geist',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      sans-serif
-    );
-    letter-spacing: 0.01em;
+    font-family: var(--app-font-family);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -4977,7 +4953,8 @@ details[open]::details-content {
 }
 
 .worktree-branch {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 20px;
   font-family: inherit;
   color: var(--foreground);
   white-space: nowrap;

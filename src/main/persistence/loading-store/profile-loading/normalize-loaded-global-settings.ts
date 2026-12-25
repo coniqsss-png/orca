@@ -41,6 +41,7 @@ import type { PreparedLoadedTerminalSettings } from './prepare-loaded-terminal-s
 import type { PreparedLoadedProfileSettings } from './prepare-loaded-profile-settings'
 import { normalizeWslHostsDefaultOn } from '../../../../shared/remote-runtime/wsl-hosts/wsl-hosts-setting'
 import { migrateAppFontFamilyDefault } from '../../../../shared/app-lifecycle/appearance/app-font-family'
+import { migrateTerminalFontFamilyDefault } from '../../../../shared/terminal/appearance/terminal-platform-defaults'
 import { ONE_SHOT_MIGRATION_MARKERS } from './new-profile-cohort-seeds'
 import { isTaskViewPresetId } from '../../../../shared/work-items/task-preset-query'
 import { normalizeAllowedUncHosts } from '../../../../shared/file-access/unc-host'
@@ -144,6 +145,7 @@ export function normalizeLoadedGlobalSettings(
     ...normalizeUsageLimitAutoContinueDefaultOn(parsed.settings),
     ...migratedNestedWorkerMaxDepth,
     ...migrateAppFontFamilyDefault(parsed.settings),
+    ...migrateTerminalFontFamilyDefault(parsed.settings),
     ...migratedTerminalCursorStyle,
     terminalLineHeight: migratedTerminalLineHeight,
     ...migratedTerminalFontWeight,

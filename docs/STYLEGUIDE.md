@@ -49,9 +49,9 @@ Tokens pair a **surface** with a **foreground** that meets contrast on it; alway
 
 ## Typography
 
-- Sans is `Anthropic Sans`, with `Geist` kept as the bundled Latin fallback. Anthropic Sans covers Latin letters, digits and ASCII punctuation; it has no Chinese glyphs, so CJK falls through to the platform UI font. Mono is `var(--font-mono)` for paths, code, terminal-adjacent UI, and anything literal.
-- Body letter-spacing is set globally on `body`; don't override per component.
-- Use Tailwind's scale. Common: 14px body/default buttons, 13px sidebar items and dense rows, 12px sub-text and paths, 11px uppercase meta/captions.
+- Sans is `Schibsted Grotesk Variable`, with `Noto Sans SC Variable` for Chinese, then the platform UI fonts. Mono is `JetBrains Mono Variable` via `var(--font-mono)` for paths, code, terminal-adjacent UI, and anything literal. Geist stays bundled as a Latin fallback face.
+- Body is 14px, line height 1.5, letter-spacing 0. Don't override letter-spacing per component.
+- Use Tailwind's scale. Common: 14px body, sidebar items and default buttons, 12px sub-text and paths, 11px uppercase meta/captions.
 - Use `text-2xs` (11px) and `text-3xs` (10px), not `text-[11px]` / `text-[10px]`.
 - Category labels: 11px, `font-semibold`, `uppercase`, `tracking-wider` (0.05em). Settings content uses sentence case without tracking: 14px row labels, `text-settings-detail` (12.5px) help, and `text-settings-heading` (15px) semibold section headings. Settings form rows use about 9px vertical padding (44px minimum), selects are 28px, and the centered content column is at most 720px with at least 32px side gutters. These density rules are scoped to `.settings-view-shell`; shared primitives retain their defaults elsewhere. Every Settings card that holds rows is a `SettingsGroup` (`settings/section-layout/SettingsGroup.tsx`): one 20px side inset, rules between rows, title outside the card; use its `collapse` prop, `SettingsGroupSubsection`, `SettingsGroupNestedRows` and `SettingsGroupDisclosure` instead of local padding or indents.
 - Native chat has its own lint-enforced scale and colours: see [native-chat.md](./styleguide/native-chat.md).

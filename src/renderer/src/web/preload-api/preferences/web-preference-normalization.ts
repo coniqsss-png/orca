@@ -31,6 +31,7 @@ import { normalizeDisabledTuiAgents } from '../../../../../shared/agent-launch/c
 import { normalizeUiLanguage } from '../../../../../shared/i18n/ui-language'
 import { migratePortugueseUiLanguageOnLoad } from '../../../../../shared/i18n/portuguese-ui-language-migration'
 import { migrateAppFontFamilyDefault } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
+import { migrateTerminalFontFamilyDefault } from '../../../../../shared/terminal/appearance/terminal-platform-defaults'
 import { normalizeNewTabMenuLayout } from '../../../../../shared/new-tab-menu/new-tab-menu-layout'
 
 /** A browser-saved settings blob with each load-time migration applied. */
@@ -49,8 +50,17 @@ export function migrateStoredWebSettings(
     ...splitLegacyTerminalColorOverrides(stored),
     ...migratePortugueseUiLanguageOnLoad(stored),
     ...migrateAppFontFamilyDefault(stored),
+    ...migrateTerminalFontFamilyDefault(stored),
     ...(hasLegacyMatchTerminalSidebar(stored) ? syncLegacyMatchTerminalSidebar(stored, true) : {})
   }
+}
+
+export function needsFontDefaultMigration(stored: Partial<GlobalSettings>): boolean {
+  return (
+    stored.appFontFamilyDefaultedToAnthropicSans !== true ||
+    stored.appFontFamilyDefaultedToSchibsted !== true ||
+    stored.terminalFontFamilyDefaultedToJetBrains !== true
+  )
 }
 
 /** Retired host intent must not become a new browser-owned legacy choice. */

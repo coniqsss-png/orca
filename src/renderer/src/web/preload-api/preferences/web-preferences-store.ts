@@ -61,7 +61,7 @@ export function getStoredSettings(): GlobalSettings {
       stored.nativeChatComposerDetails !== migratedStored.nativeChatComposerDetails ||
       prefNorm.needsChatUiChoiceCarry(stored) ||
       stored.uiLanguagePortugueseMigrationApplied !== true ||
-      stored.appFontFamilyDefaultedToAnthropicSans !== true)
+      prefNorm.needsFontDefaultMigration(stored))
   ) {
     try {
       writeJson(SETTINGS_STORAGE_KEY, prefNorm.retainOriginalWebChatSetting(migratedStored, stored))

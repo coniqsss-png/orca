@@ -346,7 +346,7 @@ export function renderWorktreeSectionHeaderRow(
 
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <div className={cn('min-w-0 truncate text-[13px] leading-4', headerTitleTone)}>
+                  <div className={cn('min-w-0 truncate text-sm leading-5', headerTitleTone)}>
                     {label}
                   </div>
                   {isPinnedHeader ? collapseAffordance : null}

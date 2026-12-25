@@ -29,7 +29,7 @@ export function WorkspaceTitlebarBreadcrumb(): React.JSX.Element | null {
 
   return (
     <div
-      className="titlebar-no-drag flex min-w-0 max-w-[46%] shrink items-center gap-1.5 px-3 text-[13px]"
+      className="titlebar-no-drag flex min-w-0 max-w-[46%] shrink items-center gap-1.5 px-3 text-sm leading-5"
       data-workspace-titlebar-breadcrumb=""
     >
       {projectName ? <span className="truncate text-foreground/70">{projectName}</span> : null}
