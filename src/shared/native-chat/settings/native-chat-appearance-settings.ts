@@ -11,7 +11,7 @@ export type NativeChatAppearanceSettings = {
   codeFontSize?: number
   /** Body prose line-height multiplier, 1.2–2.2; absent = 1.5 (20px at 13px). */
   lineHeight?: number
-  /** Transcript and composer width; absent = comfortable (46rem). */
+  /** Transcript and composer width; absent = comfortable (48rem). */
   width?: 'comfortable' | 'wide' | 'full'
   /** Chat contrast, 50–150; absent = 100. */
   contrast?: number

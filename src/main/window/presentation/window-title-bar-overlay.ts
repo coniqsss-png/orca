@@ -35,8 +35,8 @@ export function titleBarOverlayOptions(
   colors?: TitleBarOverlayColors
 ): TitleBarOverlayOptions {
   return {
-    color: validHexColor(colors?.color) ?? (dark ? '#181818' : '#f3f4f6'),
-    symbolColor: validHexColor(colors?.symbolColor) ?? (dark ? '#f5f5f5' : '#1a1c1f'),
+    color: validHexColor(colors?.color) ?? (dark ? '#1a1a1a' : '#f7f7f8'),
+    symbolColor: validHexColor(colors?.symbolColor) ?? (dark ? '#f3f3f3' : '#1c1c1e'),
     // Stop at the top of the 1 CSS px bottom border so the hairline stays uncovered at every zoom level.
     height: Math.max(1, Math.floor((TITLEBAR_CSS_HEIGHT - 1) * zoomFactor))
   }
