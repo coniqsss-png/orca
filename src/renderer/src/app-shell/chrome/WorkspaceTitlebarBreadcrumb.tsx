@@ -1,4 +1,5 @@
 import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { getWorktreeOnHostFromState } from '@/store/workspaces/selection/worktree-on-host-selector'
 
 export function WorkspaceTitlebarBreadcrumb(): React.JSX.Element | null {
@@ -18,7 +19,7 @@ export function WorkspaceTitlebarBreadcrumb(): React.JSX.Element | null {
       if (worktree?.displayName) {
         return worktree.displayName
       }
-      return state.folderWorkspaces.find((folder) => folder.id === worktreeId)?.name ?? null
+      return selectFolderWorkspaces(state)?.find((folder) => folder.id === worktreeId)?.name ?? null
     }
   )
 
