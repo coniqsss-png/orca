@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Schibsted Grotesk, Noto Sans SC, and JetBrains Mono
+
+The interface uses Schibsted Grotesk Variable, Noto Sans SC Variable, and JetBrains Mono Variable from the Fontsource packages. Each is licensed under the SIL Open Font License, Version 1.1. License texts are in `src/renderer/src/assets/fonts/licenses/`.
+
 ## Geist
 
 The Geist font files in `src/assets/fonts/` are Copyright (c) 2023 Vercel, in

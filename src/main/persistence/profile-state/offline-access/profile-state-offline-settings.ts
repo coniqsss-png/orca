@@ -137,6 +137,8 @@ export function updateAgentHookSettingsInProfileState(
       uiLanguagePortugueseMigrationApplied: _migrationApplied,
       nestedWorkerMaxDepthDefaultedToFour: _depthMigrated,
       appFontFamilyDefaultedToAnthropicSans: _fontMigrated,
+      appFontFamilyDefaultedToSchibsted: _schibstedFontMigrated,
+      terminalFontFamilyDefaultedToJetBrains: _terminalFontMigrated,
       nativeChatAutoContinueAfterUsageLimitDefaultedOn: _autoContinueMigrated,
       agentLaunchChoices: _launchChoices,
       artifactSharingEnabled: _artifactSharingEnabled,

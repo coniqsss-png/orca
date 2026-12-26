@@ -16,6 +16,7 @@ import type { ClientHostedBrowserRow } from '../../../../../shared/browser/clien
 import { useClientHostedBrowserRows } from '@/runtime/browser/client-hosting/client-hosted-browser-row-state'
 import { resolveClientHostedBrowserRowStripGroupId } from '../../tab-bar/browser-tabs/client-hosted-browser-row-strip-placement'
 import { holdTabStripPointerGestureUntilRelease } from '../../tab-bar/strip/tab-strip-pointer-gesture'
+import { WorkspaceTitlebarBreadcrumb } from '@/app-shell/chrome/WorkspaceTitlebarBreadcrumb'
 
 const EMPTY_GROUPS: readonly TabGroup[] = []
 const EMPTY_CLIENT_HOSTED_ROWS: readonly ClientHostedBrowserRow[] = []
@@ -103,6 +104,7 @@ export function TabGroupHeaderStrip({
       {/* Why: app regions apply in DOM order, ignoring z-index, so the floating header's drag area and no-drag
           buttons only survive when this strip's drag surface starts after the spacer. */}
       {reserveCollapsedSidebarHeaderSpace && !sidebarOpen ? <CollapsedSidebarHeaderSpacer /> : null}
+      {isShellTopStrip ? <WorkspaceTitlebarBreadcrumb /> : null}
       {leading}
       <div
         className="flex min-w-0 flex-1 items-stretch overflow-hidden pr-1"

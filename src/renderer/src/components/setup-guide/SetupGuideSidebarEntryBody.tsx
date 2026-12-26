@@ -39,7 +39,7 @@ export function SetupGuideSidebarEntryBody({
         <div
           ref={rowRef}
           className={cn(
-            'flex w-full items-center rounded-md text-[13px] font-medium tracking-tight transition-colors',
+            'flex w-full items-center rounded-md text-sm font-medium leading-5 transition-colors',
             setupActive
               ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
               : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'

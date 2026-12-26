@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react'
 import { useShallow } from '@/store/shallow'
 import {
   DEFAULT_NATIVE_CHAT_FONT_SIZE,
-  DEFAULT_NATIVE_CHAT_LINE_HEIGHT,
   resolveNativeChatAppearanceSettings,
   resolveNativeChatFontSizes,
   type NativeChatAppearanceSettings
@@ -86,9 +85,9 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
 /** The chat's own default face follows the interface font; a chosen chat font replaces it. */
 const NATIVE_CHAT_DEFAULT_FONT_FAMILY = buildAppFontFamily(DEFAULT_APP_FONT_FAMILY)
 
-/** Labels, icons and spacing keep their 14px size at the 13px default; elsewhere they stay in 12–20. */
+/** Labels, icons and spacing follow the text size, kept in the chat's 12–20 range. */
 function nativeChatUiFontSize(fontSize: number): number {
-  return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 14 : Math.max(12, Math.min(20, fontSize))
+  return Math.max(12, Math.min(20, fontSize))
 }
 
 export function usesNativeChatSystemFont(
@@ -250,10 +249,7 @@ export function nativeChatAppearanceStyle(
   const maxWidthPx = width === 'wide' ? 960 : width === 'full' ? Number.POSITIVE_INFINITY : 736
   const measuredWidth = nativeChatColumnWidthBucket(measuredColumnWidthPx)
   const columnWidthPx = Math.min(measuredWidth ?? (width === 'wide' ? 960 : 736), maxWidthPx)
-  const proseLineHeightPx =
-    appearance.lineHeight === DEFAULT_NATIVE_CHAT_LINE_HEIGHT
-      ? lineHeightPx
-      : Math.round(fontSize * appearance.lineHeight)
+  const proseLineHeightPx = Math.round(fontSize * appearance.lineHeight)
   const font = buildFontFamily(settings?.terminalFontFamily ?? '')
   // Keep Windows CJK glyphs in chat code/command output off SimSun (Song serif) without changing xterm's canvas stack (#58476).
   const codeFont = appendWindowsCodeFallbacksBeforeMonospace(
@@ -265,7 +261,7 @@ export function nativeChatAppearanceStyle(
     '--chat-line-height': `${lineHeightPx}px`,
     '--chat-prose-line-height': `${proseLineHeightPx}px`,
     '--chat-code-font-size': `${codeFontSize}px`,
-    '--chat-content-max-width': width === 'full' ? '100%' : width === 'wide' ? '60rem' : '46rem',
+    '--chat-content-max-width': width === 'full' ? '100%' : width === 'wide' ? '60rem' : '48rem',
     '--chat-estimated-line-height':
       ((22 * fontSize) / DEFAULT_NATIVE_CHAT_FONT_SIZE) * (proseLineHeightPx / lineHeightPx),
     '--chat-estimated-chars-per-line': Math.max(

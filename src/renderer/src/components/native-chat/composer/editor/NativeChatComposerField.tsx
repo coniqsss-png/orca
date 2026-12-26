@@ -265,10 +265,10 @@ export function NativeChatComposerField({
             data-native-chat-dock-pinned={launch ? undefined : ''}
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
-              'group/composer p-2',
+              'group/composer p-2.5',
               launch ? 'flex flex-wrap items-start' : 'border',
               // Inside the queue card, no rounder than the card around it.
-              editSession ? 'rounded-lg' : 'rounded-2xl',
+              editSession ? 'rounded-lg' : 'rounded-3xl',
               // A joined card above makes the two one shape.
               joinedCard !== null && 'rounded-t-none',
               !launch && 'native-chat-composer-card',

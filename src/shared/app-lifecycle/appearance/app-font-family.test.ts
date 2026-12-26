@@ -2,27 +2,38 @@ import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_APP_FONT_FAMILY,
   LEGACY_DEFAULT_APP_FONT_FAMILY,
+  PREVIOUS_DEFAULT_APP_FONT_FAMILY,
   migrateAppFontFamilyDefault
 } from './app-font-family'
 
 describe('migrateAppFontFamilyDefault', () => {
-  it('moves the old Geist default once and keeps a later explicit choice', () => {
+  it('moves earlier interface defaults once and keeps a later explicit choice', () => {
     expect(migrateAppFontFamilyDefault({ appFontFamily: LEGACY_DEFAULT_APP_FONT_FAMILY })).toEqual({
       appFontFamily: DEFAULT_APP_FONT_FAMILY,
-      appFontFamilyDefaultedToAnthropicSans: true
+      appFontFamilyDefaultedToAnthropicSans: true,
+      appFontFamilyDefaultedToSchibsted: true
+    })
+    expect(
+      migrateAppFontFamilyDefault({ appFontFamily: PREVIOUS_DEFAULT_APP_FONT_FAMILY })
+    ).toEqual({
+      appFontFamily: DEFAULT_APP_FONT_FAMILY,
+      appFontFamilyDefaultedToAnthropicSans: true,
+      appFontFamilyDefaultedToSchibsted: true
     })
     expect(
       migrateAppFontFamilyDefault({
         appFontFamily: LEGACY_DEFAULT_APP_FONT_FAMILY,
-        appFontFamilyDefaultedToAnthropicSans: true
+        appFontFamilyDefaultedToSchibsted: true
       })
     ).toEqual({
       appFontFamily: LEGACY_DEFAULT_APP_FONT_FAMILY,
-      appFontFamilyDefaultedToAnthropicSans: true
+      appFontFamilyDefaultedToAnthropicSans: true,
+      appFontFamilyDefaultedToSchibsted: true
     })
     expect(migrateAppFontFamilyDefault({ appFontFamily: 'Inter' })).toEqual({
       appFontFamily: 'Inter',
-      appFontFamilyDefaultedToAnthropicSans: true
+      appFontFamilyDefaultedToAnthropicSans: true,
+      appFontFamilyDefaultedToSchibsted: true
     })
   })
 })

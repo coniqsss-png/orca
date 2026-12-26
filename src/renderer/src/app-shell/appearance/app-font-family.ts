@@ -3,14 +3,18 @@ import { fontFamilyListBuilder } from '../../../../shared/styles/font-family-lis
 
 const APP_FONT_FALLBACKS = [
   DEFAULT_APP_FONT_FAMILY,
-  'anthropic-sans',
-  'Anthropic Sans Text',
-  'Anthropic Sans Web',
-  'Anthropic Sans Web Text',
-  'Geist',
+  'Noto Sans SC Variable',
   '-apple-system',
   'BlinkMacSystemFont',
+  'Segoe UI Variable Text',
   'Segoe UI',
+  'system-ui',
+  'PingFang SC',
+  'Hiragino Sans GB',
+  'Microsoft YaHei UI',
+  'Microsoft YaHei',
+  'Noto Sans CJK SC',
+  'Source Han Sans SC',
   'sans-serif'
 ] as const
 

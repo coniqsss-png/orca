@@ -67,9 +67,9 @@ export function SidebarSectionHeader({
       data-sidebar-section-header={fold || sectionId === 'bots' ? sectionId : undefined}
       data-sidebar-title-overlay={projectHeader && !fold?.collapsed ? '' : undefined}
       className={cn(
-        'group/sidebar-header flex h-8 min-w-0 shrink-0 items-center justify-between px-2',
+        'group/sidebar-header flex h-8 min-w-0 shrink-0 items-center justify-between px-2.5',
         projectHeader ? 'gap-0.5 overflow-x-clip' : 'gap-1.5',
-        !flushTop && 'mt-2',
+        !flushTop && 'mt-3',
         // A folded Projects header has no list below; match the pb-2 the other sections end with.
         projectHeader && fold?.collapsed && 'mb-2',
         isDragging && 'pointer-events-none opacity-0',
@@ -118,7 +118,7 @@ export function SidebarSectionHeader({
         ) : null}
         <span
           className={cn(
-            'min-w-0 truncate select-none pl-2 text-xs font-semibold text-muted-foreground/80',
+            'min-w-0 truncate select-none pl-2 text-xs font-medium text-muted-foreground',
             !projectHeader && 'pr-0.5',
             fold && 'pointer-events-none'
           )}

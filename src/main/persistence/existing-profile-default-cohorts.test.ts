@@ -66,8 +66,8 @@ describe('existing-profile default cohorts', () => {
   it('preserves new profile defaults and opt-outs for the app rail and Activity Center across restarts', async () => {
     const store = createStore()
     const newProfileDefaults = {
-      experimentalAppRail: true,
-      experimentalActivityCenter: true,
+      experimentalAppRail: false,
+      experimentalActivityCenter: false,
       showPluginsButton: true,
       skillsPageAvailable: false,
       showMobileButton: false
@@ -84,7 +84,7 @@ describe('existing-profile default cohorts', () => {
 
     const afterActivityOff = createStore()
     expect(afterActivityOff.getSettings()).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       showPluginsButton: false,
       experimentalActivityCenter: false
     })
@@ -99,18 +99,18 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('starts App rail and Activity Center on for a profile created before its first load, through that load', async () => {
+  it('starts App rail and Activity Center off for a profile created before its first load, through that load', async () => {
     await initializeNewOrcaProfileState('persistence-test', undefined, testState.dir)
     const createdFile = getOrcaProfileDataFile('persistence-test', testState.dir)
     expect(readPersistedState(createdFile).settings).toMatchObject({
-      experimentalAppRail: true,
-      experimentalActivityCenter: true
+      experimentalAppRail: false,
+      experimentalActivityCenter: false
     })
     for (let run = 0; run < 2; run++) {
       const store = createSqliteTestStore(Store, { dataFile: createdFile })
       expect(store.getSettings()).toMatchObject({
-        experimentalAppRail: true,
-        experimentalActivityCenter: true
+        experimentalAppRail: false,
+        experimentalActivityCenter: false
       })
       await store.flushAsync()
       await closeTestStores()
@@ -190,7 +190,7 @@ describe('existing-profile default cohorts', () => {
       }
     })
     const secondary = createStore()
-    expect(railAndActivity(secondary)).toEqual([true, true])
+    expect(railAndActivity(secondary)).toEqual([false, false])
     expect(secondary.getSettings().skillsPageAvailable).toBe(false)
     expect(secondary.getSettings().showPluginsButton).toBe(true)
   })
@@ -806,16 +806,16 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('starts App rail and Activity Center on for a never-loaded profile first written offline', () => {
+  it('starts App rail and Activity Center off for a never-loaded profile first written offline', () => {
     updateAgentHookSettingsFromProfileState(offlineLocation(), false)
     expect(readPersistedState().settings).toMatchObject({
       showPluginsButton: true,
-      experimentalAppRail: true,
-      experimentalActivityCenter: true
+      experimentalAppRail: false,
+      experimentalActivityCenter: false
     })
     expect(createStore().getSettings()).toMatchObject({
-      experimentalAppRail: true,
-      experimentalActivityCenter: true
+      experimentalAppRail: false,
+      experimentalActivityCenter: false
     })
   })
 

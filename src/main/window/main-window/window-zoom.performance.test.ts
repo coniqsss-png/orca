@@ -74,12 +74,12 @@ it('restores only changed levels and preserves painted colors through reload and
 
     expect(webContents.levels).toEqual([1])
     expect(overlays).toEqual([
-      { height: 35, color: '#f3f4f6', symbolColor: '#1a1c1f' },
-      { height: 35, color: '#123456', symbolColor: '#1a1c1f' },
-      { height: 42, color: '#123456', symbolColor: '#1a1c1f' },
-      { height: 42, color: '#123456', symbolColor: '#f5f5f5' },
+      { height: 35, color: '#f7f7f8', symbolColor: '#1c1c1e' },
+      { height: 35, color: '#123456', symbolColor: '#1c1c1e' },
+      { height: 42, color: '#123456', symbolColor: '#1c1c1e' },
+      { height: 42, color: '#123456', symbolColor: '#f3f3f3' },
       { height: 42, color: '#123456', symbolColor: '#abcdef' },
-      { height: 42, color: '#181818', symbolColor: '#f5f5f5' }
+      { height: 42, color: '#1a1a1a', symbolColor: '#f3f3f3' }
     ])
   } finally {
     lifecycle.clearInitialRevealFallbackTimer()
